@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="สรุปหัวข้อเวชศาสตร์ครอบครัว 42 หัวข้อ สำหรับทบทวนหลักการ การดูแลครอบครัว ระบบปฐมภูมิ เวชศาสตร์ชุมชน การป้องกันโรค และการเตรียมสอบ">
+  <meta name="theme-color" content="#0f0f10">
+  <title>FamMed Knowledge Map — สรุปเวชศาสตร์ครอบครัว</title>
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --surface: #1a1a1d;
+      --surface-2: #202024;
+      --border: #303034;
+      --text: #f7f7f7;
+      --muted: #b5b5bb;
+      --accent: #d97757;
+      --accent-soft: rgba(217,119,87,.14);
+      --green: #6ec59a;
+      --blue: #7eb7df;
+      --yellow: #e7c56d;
+      --radius: 14px;
+      --shadow: 0 18px 55px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(217,119,87,.12), transparent 28rem),
+        radial-gradient(circle at 90% 15%, rgba(126,183,223,.08), transparent 24rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Thai", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .shell { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+    .skip-link { position: fixed; left: 12px; top: -80px; z-index: 20; padding: 10px 14px; background: var(--accent); color: #111; border-radius: 8px; }
+    .skip-link:focus { top: 12px; }
+    header { padding: 78px 0 34px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 800; }
+    h1 { max-width: 850px; margin: 12px 0 18px; font-size: clamp(2.35rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.045em; }
+    .lede { max-width: 760px; margin: 0; color: var(--muted); font-size: clamp(1rem, 2.1vw, 1.2rem); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 34px 0; }
+    .stat { padding: 20px; background: rgba(26,26,29,.8); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .stat strong { display: block; color: var(--accent); font-size: 2rem; line-height: 1.1; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+    .callout { padding: 18px 20px; background: var(--accent-soft); border: 1px solid rgba(217,119,87,.35); border-left: 4px solid var(--accent); border-radius: 10px; color: #ead7d1; }
+    .controls-wrap { position: sticky; top: 0; z-index: 10; padding: 12px 0; background: rgba(15,15,16,.9); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(48,48,52,.7); }
+    .controls { display: grid; grid-template-columns: minmax(220px, 1fr) auto; gap: 12px; align-items: center; }
+    .search { width: 100%; padding: 13px 15px; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px; font: inherit; outline: none; }
+    .search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+    button { border: 1px solid var(--border); border-radius: 999px; padding: 9px 12px; color: var(--muted); background: var(--surface); font: inherit; font-size: .86rem; cursor: pointer; white-space: nowrap; }
+    button:hover, button[aria-pressed="true"] { color: #fff; border-color: var(--accent); background: var(--accent-soft); }
+    main { padding: 48px 0 90px; }
+    .framework { margin-bottom: 70px; }
+    h2 { margin: 0 0 10px; font-size: clamp(1.65rem, 4vw, 2.5rem); letter-spacing: -.025em; }
+    .section-intro { max-width: 720px; margin: 0 0 22px; color: var(--muted); }
+    .framework-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .framework-card { min-height: 170px; padding: 18px; background: linear-gradient(155deg, var(--surface-2), var(--surface)); border: 1px solid var(--border); border-radius: var(--radius); }
+    .framework-card .num { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 24px; color: #111; background: var(--accent); border-radius: 50%; font-weight: 900; }
+    .framework-card h3 { margin: 0 0 6px; font-size: 1rem; }
+    .framework-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .category { margin: 0 0 66px; scroll-margin-top: 90px; }
+    .category-head { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .category-head p { margin: 0; color: var(--muted); }
+    .count { color: var(--accent); font-size: .86rem; font-weight: 800; white-space: nowrap; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .topic { padding: 22px; background: linear-gradient(150deg, rgba(32,32,36,.92), rgba(26,26,29,.92)); border: 1px solid var(--border); border-radius: var(--radius); transition: transform .18s ease, border-color .18s ease; }
+    .topic:hover { transform: translateY(-2px); border-color: rgba(217,119,87,.65); }
+    .topic h3 { margin: 9px 0 10px; font-size: 1.08rem; line-height: 1.35; }
+    .topic p { margin: 0 0 13px; color: var(--muted); font-size: .93rem; }
+    .topic ul { margin: 0; padding-left: 20px; color: #dddde1; font-size: .9rem; }
+    .topic li + li { margin-top: 4px; }
+    .badge { display: inline-block; padding: 3px 9px; color: var(--accent); background: var(--accent-soft); border: 1px solid rgba(217,119,87,.28); border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
+    .hidden { display: none !important; }
+    .empty { display: none; padding: 30px; text-align: center; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius); }
+    .empty.show { display: block; }
+    footer { padding: 26px 0 50px; color: var(--muted); border-top: 1px solid var(--border); font-size: .88rem; }
+    footer strong { color: var(--text); }
+    @media (max-width: 820px) {
+      header { padding-top: 52px; }
+      .controls { grid-template-columns: 1fr; }
+      .framework-grid { grid-template-columns: repeat(2, 1fr); }
+      .cards { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .shell { width: min(100% - 22px, 1120px); }
+      .framework-grid { grid-template-columns: 1fr; }
+      .topic { padding: 18px; }
+      .category-head { align-items: start; flex-direction: column; gap: 3px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .topic { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#topics">ข้ามไปยังหัวข้อ</a>
+  <header class="shell">
+    <div class="eyebrow">Family Medicine • Knowledge Map</div>
+    <h1>FamMed in one page.</h1>
+    <p class="lede">แผนที่ความรู้เวชศาสตร์ครอบครัวสำหรับทบทวนภาพรวม ตั้งแต่ patient-centered care และครอบครัว ไปจนถึงระบบปฐมภูมิ เวชศาสตร์ชุมชน การป้องกันโรค ผู้สูงอายุ การดูแลประคับประคอง และการเตรียมสอบ</p>
+    <div class="stats" aria-label="สถิติเนื้อหา">
+      <div class="stat"><strong>42</strong><span>educational topics</span></div>
+      <div class="stat"><strong>10</strong><span>learning domains</span></div>
+      <div class="stat"><strong>1</strong><span>searchable study map</span></div>
+    </div>
+    <div class="callout"><strong>ขอบเขต:</strong> เป็นสรุปสำหรับเรียนและทบทวน ไม่ใช่ clinical guideline ฉบับเต็ม เนื้อหาที่ขึ้นกับเวลา เช่น วัคซีน เกณฑ์คัดกรอง และแนวทางรักษา ต้องตรวจเอกสารฉบับปัจจุบันก่อนใช้จริง ข้อมูลส่วนตัวและแผนอ่านหนังสือเฉพาะบุคคลถูกตัดออกจากเว็บไซต์สาธารณะ</div>
+  </header>
+
+  <div class="controls-wrap">
+    <div class="shell controls">
+      <label><span class="hidden">ค้นหาหัวข้อ</span><input id="search" class="search" type="search" placeholder="ค้นหา เช่น IFFE, caregiver, community, OSCE…" autocomplete="off"></label>
+      <nav class="filters" aria-label="กรองตามหมวด">
+        <button type="button" data-filter="all" aria-pressed="true">ทั้งหมด</button>
+        <button type="button" data-filter="core">Core</button>
+        <button type="button" data-filter="family">Family</button>
+        <button type="button" data-filter="community">Community</button>
+        <button type="button" data-filter="preventive">Preventive</button>
+        <button type="button" data-filter="geriatrics">Geriatrics</button>
+        <button type="button" data-filter="palliative">Palliative</button>
+        <button type="button" data-filter="exam">Exam</button>
+      </nav>
+    </div>
+  </div>
+
+  <main id="topics" class="shell">
+    <section class="framework" aria-labelledby="mental-model">
+      <h2 id="mental-model">Mental model ของ FamMed</h2>
+      <p class="section-intro">เริ่มจากคนหนึ่งคน แล้วขยายสายตาไปยังครอบครัว ชุมชน และระบบสุขภาพ โดยรักษาความต่อเนื่องตลอดเส้นทางการเจ็บป่วย</p>
+      <div class="framework-grid">
+        <article class="framework-card"><span class="num">1</span><h3>Patient</h3><p>Disease + illness experience, IFFE, autonomy และ shared decision-making</p></article>
+        <article class="framework-card"><span class="num">2</span><h3>Family</h3><p>Family system, life cycle, caregiver, resources และความสัมพันธ์</p></article>
+        <article class="framework-card"><span class="num">3</span><h3>Community</h3><p>Needs, participation, prevention, equity และ population health</p></article>
+        <article class="framework-card"><span class="num">4</span><h3>Primary care</h3><p>First contact, continuity, comprehensiveness และ coordination</p></article>
+      </div>
+    </section>
+
+    <div id="empty" class="empty" role="status">ไม่พบหัวข้อที่ตรงกับคำค้น</div>
+
+    <section class="category" data-category="core" aria-labelledby="cat-core">
+      <div class="category-head"><div><h2 id="cat-core">Core Family Medicine</h2><p>รากฐานที่ใช้คิดและตอบข้อสอบทุกบริบท</p></div><span class="count">1 topic</span></div>
+      <div class="cards">
+        <article class="topic" data-category="core"><span class="badge">CORE</span><h3>Principles of Family Medicine</h3><p>กรอบใหญ่ของเวชศาสตร์ครอบครัว: doctor–patient–family relationship, high-quality primary care และ community/population-based practice</p><ul><li>Patient-Centered Medicine: disease ควบคู่ illness experience และ IFFE</li><li>Whole-person care: biological, behavioral, social และ environmental context</li><li>Finding common ground: problem, goal และ role ร่วมกัน</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="family" aria-labelledby="cat-family">
+      <div class="category-head"><div><h2 id="cat-family">Family & Behavioral Health</h2><p>เข้าใจระบบครอบครัว การสื่อสาร การเปลี่ยนแปลง และ caregiver</p></div><span class="count">9 topics</span></div>
+      <div class="cards">
+        <article class="topic" data-category="family"><span class="badge">FAMILY</span><h3>Family Assessment Tools</h3><p>ชุดเครื่องมือเชื่อม assessment กับแผนดูแลครอบครัวอย่างเป็นระบบ</p><ul><li>Genogram, family life cycle และ time-flow family chart</li><li>Family APGAR, PRACTICE และ SCREEM</li><li>Home visit ด้วย IN-HOME-SSS และ functional assessment</li></ul></article>
+        <article class="topic" data-category="family"><span class="badge">FAMILY</span><h3>Family Management & Caregiver Support</h3><p>เปลี่ยนข้อมูลจาก family assessment ให้เป็น intervention ที่เหมาะกับระดับความต้องการ</p><ul><li>Levels of Family Care ตั้งแต่ minimal contact ถึง family therapy</li><li>CAREGIVER mnemonic และ coping strategies</li><li>ประเมิน caregiver burden และเชื่อมทรัพยากร</li></ul></article>
+        <article class="topic" data-category="family"><span class="badge">COMMUNICATION</span><h3>Motivational Interviewing (MI)</h3><p>การสนทนาที่ช่วยคลี่ ambivalence และดึงแรงจูงใจจากผู้ป่วยเอง</p><ul><li>MI spirit: partnership, acceptance, compassion, evocation</li><li>4 processes: engaging → focusing → evoking → planning</li><li>OARS และ change talk แบบ DARN-CAT</li></ul></article>
+        <article class="topic" data-category="family"><span class="badge">BEHAVIOR</span><h3>Satir Model & Iceberg Metaphor</h3><p>มองพฤติกรรมที่เห็นเป็นเพียงยอดภูเขาน้ำแข็ง และสำรวจสิ่งที่อยู่ลึกลงไป</p><ul><li>Feelings, perceptions, expectations, yearnings และ self</li><li>Coping stances: placating, blaming, super-reasonable, irrelevant, congruent</li><li>ใช้ reframe ความขัดแย้งใน primary care</li></ul></article>
+        <article class="topic" data-category="family"><span class="badge">RELATIONSHIP</span><h3>Dealing with Difficult Patients</h3><p>Reframe จาก “ผู้ป่วยยาก” เป็น difficult doctor–patient relationship ที่มีบริบทและเหตุผล</p><ul><li>แยก perception ออกจาก reality</li><li>ฟังเรื่องราวจนเข้าใจโลกของผู้ป่วย</li><li>ใช้ empathy, boundary และ shared plan</li></ul></article>
+        <article class="topic" data-category="family"><span class="badge">LIFE COURSE</span><h3>Family Life Cycle Transitions</h3><p>การเปลี่ยนผ่านของครอบครัวสร้าง developmental tasks และจุดเสี่ยงใหม่ในแต่ละช่วง</p><ul><li>เด็กป่วยเรื้อรัง วัยรุ่น คู่สมรส และ midlife</li><li>Singlehood, divorce และ remarriage</li><li>ประเมิน stressor, role และ coping ของทั้งระบบ</li></ul></article>
+        <article class="topic" data-category="family"><span class="badge">CHRONIC CARE</span><h3>Chronic Illness & Family Impact</h3><p>โรคเรื้อรังเปลี่ยนชีวิตประจำวัน บทบาท อารมณ์ และเศรษฐกิจของทั้งครอบครัว</p><ul><li>Disease register, recall system และ review plan</li><li>ทีมสหวิชาชีพและ self-management support</li><li>จัด family involvement โดยเคารพ autonomy</li></ul></article>
+        <article class="topic" data-category="family"><span class="badge">SAFETY</span><h3>Domestic Violence & Sexual Health</h3><p>Primary care เป็นจุดสำคัญในการตรวจพบ violence และให้การดูแลที่ปลอดภัย ไม่ตีตรา</p><ul><li>Child abuse, intimate partner violence และ elder abuse</li><li>ประเมิน immediate safety และ red flags</li><li>Trauma-informed, confidential และ multidisciplinary care</li></ul></article>
+        <article class="topic" data-category="family"><span class="badge">INCLUSIVE CARE</span><h3>Gender-Affirming & LGBTQ+ Health</h3><p>การดูแลที่เคารพ SOGIE ลดอุปสรรคและเพิ่มความปลอดภัยในการเข้าถึงบริการ</p><ul><li>ใช้ชื่อและสรรพนามตามที่บุคคลต้องการ</li><li>Health promotion ตามอวัยวะและความเสี่ยง ไม่ยึดเพศกำเนิดเพียงอย่างเดียว</li><li>Shared decision-making ใน gender affirmation</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="community" aria-labelledby="cat-community">
+      <div class="category-head"><div><h2 id="cat-community">Community Health Systems</h2><p>จากปัญหาหน้างานสู่การออกแบบระบบที่ตอบโจทย์ประชากร</p></div><span class="count">11 topics</span></div>
+      <div class="cards">
+        <article class="topic" data-category="community"><span class="badge">PRIMARY CARE</span><h3>PCU, PCC & the 4C Framework</h3><p>ภาพรวมโครงสร้างบริการปฐมภูมิไทยและคุณลักษณะที่ทำให้ระบบปฐมภูมิมีคุณภาพ</p><ul><li>First contact, continuity, comprehensiveness, coordination</li><li>PCU/PCC, referral network และประชากรรับผิดชอบ</li><li>เชื่อม prevention ตลอด natural history of disease</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">COMMUNITY DX</span><h3>Community Diagnosis & Prioritization</h3><p>กระบวนการเปลี่ยนข้อมูลชุมชนให้เป็นปัญหาที่นิยามและจัดลำดับได้</p><ul><li>Assessment → analysis → diagnosis → prioritization</li><li>พิจารณาขนาด ความรุนแรง ความเป็นไปได้ และความตระหนัก</li><li>ใช้ public forum เพื่อร่วมตัดสินใจ</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">PROJECT</span><h3>Community Health Project (PDCA)</h3><p>ออกแบบโครงการสุขภาพชุมชนที่มีเหตุผล ตัวชี้วัด และวงจรพัฒนาต่อเนื่อง</p><ul><li>Plan–Do–Check–Act</li><li>เชื่อม objective, activity, indicator และ evaluation</li><li>คำนึงถึง effectiveness, equity และ sustainability</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">PARTICIPATION</span><h3>AIC Process & Arnstein’s Ladder</h3><p>เครื่องมือทำงานกับชุมชนที่แยก “มีส่วนร่วมจริง” ออกจากการรับฟังเชิงพิธีกรรม</p><ul><li>Appreciation–Influence–Control</li><li>ระดับอำนาจของประชาชนตาม participation ladder</li><li>สร้าง ownership ตั้งแต่กำหนดปัญหาถึงประเมินผล</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">RESOURCES</span><h3>Community Project Resource Management</h3><p>บริหารคน ความรู้ เงิน วัสดุ เวลา และเครือข่ายให้สอดคล้องกับเป้าหมาย</p><ul><li>Do the right thing + do the thing right</li><li>Alignment, role clarity และ performance feedback</li><li>เลือกแหล่งทุนและทรัพยากรอย่างโปร่งใส</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">RISK</span><h3>Community Project Risk Management</h3><p>ป้องกัน ตอบสนอง และเรียนรู้จากความเสี่ยงทั้งด้านบริการและทรัพยากร</p><ul><li>SOP, double check, reminder และ rehearsal</li><li>Immediate action, transparent communication และ reporting</li><li>สร้าง learning system จาก adverse event และ near miss</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">GOVERNANCE</span><h3>District Health Board & UCCARE</h3><p>กลไกความร่วมมือระดับอำเภอที่เชื่อมสุขภาพกับองค์กรและภาคประชาชน</p><ul><li>Unity, community participation และ appreciation</li><li>Resource sharing, essential care และ evaluation</li><li>ใช้เป้าหมายร่วมแก้ปัญหาข้ามหน่วยงาน</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">HEALTH SYSTEM</span><h3>Thai Health Insurance Schemes</h3><p>เปรียบเทียบ CSMBS, SSS และ UCS เพื่อเข้าใจสิทธิ วิธีจ่าย และผลต่อการเข้าถึงบริการ</p><ul><li>ประชากรเป้าหมายและหน่วยงานกำกับ</li><li>Provider payment และ referral pathway</li><li>ผลต่อ equity และ continuity</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">OCCUPATIONAL</span><h3>Occupational-Related Illness</h3><p>เริ่มจากถามงานและ exposure เพื่อเชื่อมโรคกับ physical, chemical, respiratory และ ergonomic hazards</p><ul><li>แรงงานในระบบและนอกระบบมีความเสี่ยงต่างกัน</li><li>วิเคราะห์งาน เวลา exposure และเพื่อนร่วมงานที่ป่วย</li><li>รักษา ควบคุม exposure และป้องกัน recurrence</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">POLICY</span><h3>FamMed Workforce Policy & Training Capacity</h3><p>ภาพรวมกำลังคน เวชศาสตร์ครอบครัว การฝึกอบรม และช่องว่างระหว่าง capacity กับผู้เข้าเรียนจริง</p><ul><li>แรงจูงใจ เส้นทางอาชีพ และค่าตอบแทน</li><li>บทบาทแพทย์ด่านหน้าในระบบปฐมภูมิ</li><li>หลักสูตรต่อยอดและทักษะอนาคต</li></ul></article>
+        <article class="topic" data-category="community"><span class="badge">SAFETY</span><h3>Disaster Medicine & 2P Safety</h3><p>การตอบสนองภัยพิบัติและ patient/personnel safety ในระบบบริการสุขภาพ</p><ul><li>Mitigation, preparedness, response และ recovery</li><li>Triage และการจัดพื้นที่อันตราย</li><li>2P Safety และการเรียนรู้จาก incident</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="preventive" aria-labelledby="cat-preventive">
+      <div class="category-head"><div><h2 id="cat-preventive">Preventive & Lifestyle Care</h2><p>เปลี่ยนคำแนะนำกว้าง ๆ ให้เป็นแผนที่ผู้ป่วยนำไปทำได้จริง</p></div><span class="count">7 topics</span></div>
+      <div class="cards">
+        <article class="topic" data-category="preventive"><span class="badge">BEHAVIOR CHANGE</span><h3>Stages of Change</h3><p>เลือก intervention ให้ตรง readiness แทนการให้คำแนะนำแบบเดียวกับทุกคน</p><ul><li>Precontemplation → contemplation → preparation → action → maintenance</li><li>Relapse คือข้อมูลสำหรับปรับแผน ไม่ใช่ความล้มเหลว</li><li>จับคู่กับ MI และ goal ที่เล็กพอทำได้</li></ul></article>
+        <article class="topic" data-category="preventive"><span class="badge">EXERCISE</span><h3>Physical Activity & Exercise Prescription</h3><p>สั่งการออกกำลังกายด้วย FITT และปรับตามวัย สมรรถภาพ โรคร่วม และความปลอดภัย</p><ul><li>Frequency, intensity, time และ type</li><li>ลด sedentary behavior ควบคู่เพิ่ม activity</li><li>Progression และ safety triage</li></ul></article>
+        <article class="topic" data-category="preventive"><span class="badge">NUTRITION</span><h3>Lifestyle Nutrition Counseling</h3><p>ใช้รูปแบบจานอาหาร ฉลากอาหาร และ carb counting เพื่อคุยเรื่องโภชนาการอย่างเป็นรูปธรรม</p><ul><li>ประเมิน cardiometabolic risk ไม่ดูน้ำหนักอย่างเดียว</li><li>Thai plate pattern และ portion literacy</li><li>สร้างแผนร่วมที่เหมาะกับอาหารจริงของผู้ป่วย</li></ul></article>
+        <article class="topic" data-category="preventive"><span class="badge">NUTRITION</span><h3>Lifestyle Medicine Nutrition — Complete Summary</h3><p>ภาพรวมการประเมินอาหาร obesity, diabetes, hypertension และ dyslipidemia สำหรับคลินิกปฐมภูมิ</p><ul><li>Assessment และ food-based dietary guidance</li><li>Meal planning และ behavior counseling</li><li>ปรับเป้าหมายตามโรคและบริบท</li></ul></article>
+        <article class="topic" data-category="preventive"><span class="badge">THAI FBDG</span><h3>ธงโภชนาการไทย 4.0</h3><p>แนวทางอาหารตามช่วงวัย ตั้งแต่ทารก เด็ก วัยรุ่น ผู้ใหญ่ จนถึงผู้สูงอายุ</p><ul><li>สัดส่วนและความหลากหลายของกลุ่มอาหาร</li><li>เปลี่ยนคำแนะนำเป็นหน่วยกินที่เข้าใจง่าย</li><li>คำนึงถึง growth, development และ NCD prevention</li></ul></article>
+        <article class="topic" data-category="preventive"><span class="badge">MICRONUTRIENTS</span><h3>Micronutrient Assessment — Thailand 2026</h3><p>กรอบประเมินวิตามินและแร่ธาตุโดยใช้ความเสี่ยง อาการ และผลตรวจอย่างมีเหตุผล</p><ul><li>หลีกเลี่ยงตรวจหรือเสริมแบบเหมารวม</li><li>พิจารณา dietary intake, malabsorption และ medication</li><li>ตรวจ recommendation ฉบับล่าสุดก่อนใช้ทางคลินิก</li></ul></article>
+        <article class="topic" data-category="preventive"><span class="badge">PREVENTION</span><h3>Thai Vaccination & Health Check-up</h3><p>แผนที่วัคซีน การคัดกรอง และ health check-up ตามอายุ ความเสี่ยง และ life expectancy</p><ul><li>เด็ก วัยรุ่น ผู้ใหญ่ และผู้สูงอายุ</li><li>Cancer screening และ time to benefit</li><li>ต้องยืนยันตารางและ guideline ปัจจุบันก่อนใช้</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="geriatrics" aria-labelledby="cat-geriatrics">
+      <div class="category-head"><div><h2 id="cat-geriatrics">Geriatrics</h2><p>ประเมินความซับซ้อนผ่าน function, frailty และ geriatric syndromes</p></div><span class="count">2 topics</span></div>
+      <div class="cards">
+        <article class="topic" data-category="geriatrics"><span class="badge">CGA</span><h3>Geriatric Principles, CGA & Screening</h3><p>Comprehensive Geriatric Assessment รวม physical, psychological, functional และ social/environmental domains</p><ul><li>Geriatric syndromes และ atypical presentation</li><li>Medication review และ prescribing cascade</li><li>วางเป้าหมายตาม function และ patient priorities</li></ul></article>
+        <article class="topic" data-category="geriatrics"><span class="badge">TOOLS</span><h3>Geriatric Assessment & Syndrome Management</h3><p>เครื่องมือคัดกรองและจัดการ fall, frailty, sarcopenia, delirium, dementia, depression และ nutrition</p><ul><li>ICOPE และ intrinsic capacity</li><li>เลือก screening tool ให้เหมาะกับ setting</li><li>ยืนยัน positive screen ด้วย clinical assessment</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="palliative" aria-labelledby="cat-palliative">
+      <div class="category-head"><div><h2 id="cat-palliative">Palliative Care</h2><p>คุณภาพชีวิต การควบคุมอาการ และการสื่อสารที่สอดคล้องกับคุณค่าของผู้ป่วย</p></div><span class="count">1 topic</span></div>
+      <div class="cards">
+        <article class="topic" data-category="palliative"><span class="badge">PALLIATIVE</span><h3>Symptom Management & Communication</h3><p>ดูแล total pain และอาการสำคัญควบคู่กับ goals-of-care communication</p><ul><li>Referral/prognostication และ holistic symptom assessment</li><li>Pain, dyspnea, nausea และ bowel-related symptoms</li><li>Family conference, truth-telling, ACP และ caregiver support</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="mental" aria-labelledby="cat-mental">
+      <div class="category-head"><div><h2 id="cat-mental">Behavioral & Mental Health</h2><p>ตรวจพบ ประเมินความเสี่ยง และดูแลปัญหาสุขภาพจิตใน primary care</p></div><span class="count">1 topic</span></div>
+      <div class="cards">
+        <article class="topic" data-category="mental"><span class="badge">MENTAL HEALTH</span><h3>Common Psychiatric Problems in Primary Care</h3><p>แนวทางคิดต่ออาการทางอารมณ์ พฤติกรรม และ somatic complaints ที่พบในเวชปฏิบัติทั่วไป</p><ul><li>Screen, assess severity และ suicide/self-harm risk</li><li>แยกภาวะฉุกเฉินและ medical mimics</li><li>Brief intervention, continuity และ referral เมื่อจำเป็น</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="clinical" aria-labelledby="cat-clinical">
+      <div class="category-head"><div><h2 id="cat-clinical">Clinical Dermatology</h2><p>ตัวอย่าง clinical reasoning ที่เชื่อมโรคผิวหนังกับบริบทผู้ป่วยติดบ้านติดเตียง</p></div><span class="count">1 topic</span></div>
+      <div class="cards">
+        <article class="topic" data-category="clinical"><span class="badge">DERMATOLOGY</span><h3>Fungal Skin Disease in Bedbound Patients</h3><p>แยก fungal infection จาก moisture-associated damage, pressure injury และ bacterial infection</p><ul><li>ประเมิน distribution, morphology, moisture และ device</li><li>ดูแลผิว ลดความอับชื้น และจัด caregiver workflow</li><li>กำหนด red flags และ follow-up</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="education" aria-labelledby="cat-education">
+      <div class="category-head"><div><h2 id="cat-education">Education & Research</h2><p>เข้าใจหลักสูตร การประเมิน และการตั้งคำถามวิจัยที่ตอบโจทย์ primary care</p></div><span class="count">2 topics</span></div>
+      <div class="cards">
+        <article class="topic" data-category="education"><span class="badge">CURRICULUM</span><h3>FamMed Residency Training Standards</h3><p>โครงสร้างหลักสูตร 3 ปี แผนการฝึกอบรม modules, EPAs, milestones และการประเมิน</p><ul><li>สมรรถนะ whole-person, family-oriented และ community-oriented care</li><li>Workplace-based assessment และ progression</li><li>ข้อกำหนดวิจัยและการสอบวุฒิบัตร</li></ul></article>
+        <article class="topic" data-category="education"><span class="badge">RESEARCH</span><h3>FamMed Clinical Research — Introduction</h3><p>เปลี่ยนปัญหาหน้างานให้เป็นคำถามวิจัยที่มี design และข้อมูลเหมาะสม</p><ul><li>ที่มาของ research question ใน primary care</li><li>Study design และ data เป็นแกนหลัก</li><li>เชื่อมกับ EBM และผลลัพธ์ที่สำคัญต่อผู้ป่วย</li></ul></article>
+      </div>
+    </section>
+
+    <section class="category" data-category="exam" aria-labelledby="cat-exam">
+      <div class="category-head"><div><h2 id="cat-exam">Board Exam Preparation</h2><p>จัดความรู้ให้เข้ากับรูปแบบคำถามและสถานการณ์สอบ</p></div><span class="count">7 topics</span></div>
+      <div class="cards">
+        <article class="topic" data-category="exam"><span class="badge">CLINICAL PEARLS</span><h3>Clinical Management — 7 Systems</h3><p>Case pearls ครอบคลุม cardiovascular, diabetes, CKD, hepatitis/HCC, TB และ cognitive disorders</p><ul><li>ฝึก single-best-answer จากจุดตัดสินใจสำคัญ</li><li>แยก screening, diagnosis, treatment และ monitoring</li><li>ตรวจ guideline ปัจจุบันสำหรับตัวเลขและ thresholds</li></ul></article>
+        <article class="topic" data-category="exam"><span class="badge">MEQ</span><h3>MEQ Review Guide</h3><p>โครงตอบข้อสอบที่เชื่อม clinical care กับ holistic, family และ preventive dimensions</p><ul><li>History + IFFE/age-appropriate framework</li><li>Biopsychosocial-spiritual problem list</li><li>Assessment, management, prevention และ follow-up</li></ul></article>
+        <article class="topic" data-category="exam"><span class="badge">CRQ / OSCE</span><h3>CRQ & OSCE Review Guide</h3><p>ฝึก constructed response และสถานีปฏิบัติด้วยโครงสร้างที่กระชับและปลอดภัย</p><ul><li>CRQ: describe → interpret → diagnose → plan</li><li>OSCE: opening, focused assessment, communication, closure</li><li>Safety-net และ critical fail ต้องชัดเจน</li></ul></article>
+        <article class="topic" data-category="exam"><span class="badge">EPIDEMIOLOGY</span><h3>Communicable Disease & Surveillance Terms</h3><p>ศัพท์ที่ใช้ตอบ CRQ งานควบคุมโรคและสอบสวนการระบาด</p><ul><li>Incubation, quarantine, isolation และ PUI</li><li>Sentinel surveillance, active case finding, contact tracing</li><li>Host–agent–environment และ immunity concepts</li></ul></article>
+        <article class="topic" data-category="exam"><span class="badge">DIABETES</span><h3>Glucose-Lowering Effectiveness</h3><p>ทบทวน relative glucose-lowering efficacy ของยาและ lifestyle intervention โดยเชื่อมกับผู้ป่วยจริง</p><ul><li>ไม่เลือกยาจาก efficacy เพียงอย่างเดียว</li><li>พิจารณา comorbidity, hypoglycemia, weight, cost และ preference</li><li>ตรวจ Thai DM guideline ฉบับปัจจุบันก่อนใช้ตัวเลข</li></ul></article>
+        <article class="topic" data-category="exam"><span class="badge">RAMADAN</span><h3>Diabetes & Ramadan Fasting</h3><p>ประเมินความเสี่ยง วางแผนยา อาหาร การติดตาม และเกณฑ์ยุติการถือศีลอดอย่างเคารพความเชื่อ</p><ul><li>Pre-Ramadan assessment และ shared decision-making</li><li>ลด hypoglycemia, hyperglycemia และ dehydration risk</li><li>ต้องใช้ guideline ปัจจุบันสำหรับ medication adjustment</li></ul></article>
+        <article class="topic" data-category="exam"><span class="badge">MASTER INDEX</span><h3>All Prep Lectures</h3><p>หน้ารวม lecture สำหรับจัดลำดับการอ่านและเชื่อม core concepts กับรูปแบบข้อสอบ</p><ul><li>ใช้เป็น navigation hub ไม่ใช่แหล่งอ้างอิงสุดท้าย</li><li>ทบทวนแบบ interleaving ระหว่าง core, family, community และ clinical</li><li>เปลี่ยนหัวข้อเป็น MCQ, MEQ และ OSCE practice</li></ul></article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell"><strong>FamMed Knowledge Map</strong> · สังเคราะห์จากคลังความรู้ส่วนตัวเพื่อการศึกษา · Public edition: 42 topics · Updated 19 Aug 2026</div>
+  </footer>
+
+  <script>
+    (() => {
+      const search = document.querySelector('#search');
+      const buttons = [...document.querySelectorAll('[data-filter]')];
+      const topics = [...document.querySelectorAll('.topic')];
+      const categories = [...document.querySelectorAll('.category')];
+      const empty = document.querySelector('#empty');
+      let active = 'all';
+
+      function normalize(value) {
+        return value.toLocaleLowerCase('th').normalize('NFKC');
+      }
+
+      function applyFilters() {
+        const query = normalize(search.value.trim());
+        let visibleCount = 0;
+        topics.forEach(topic => {
+          const categoryMatch = active === 'all' || topic.dataset.category === active;
+          const textMatch = !query || normalize(topic.textContent).includes(query);
+          const visible = categoryMatch && textMatch;
+          topic.classList.toggle('hidden', !visible);
+          if (visible) visibleCount += 1;
+        });
+        categories.forEach(section => {
+          const hasVisible = [...section.querySelectorAll('.topic')].some(topic => !topic.classList.contains('hidden'));
+          section.classList.toggle('hidden', !hasVisible);
+        });
+        empty.classList.toggle('show', visibleCount === 0);
+      }
+
+      buttons.forEach(button => button.addEventListener('click', () => {
+        active = button.dataset.filter;
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        applyFilters();
+      }));
+      search.addEventListener('input', applyFilters);
+    })();
+  </script>
+</body>
+</html>
