@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Source-based overview of Excel, SQL, and dashboard workflow from Mini Data Science Bootcamp.">
+  <title>Mini Data Science Bootcamp</title>
+  <style>
+    :root { color-scheme: light dark; --canvas:#f6f8fa; --surface:#fff; --ink:#15212d; --muted:#5d6b79; --line:#d9e1e8; --accent:#0e6079; --accent-soft:#e7f3f6; --caution:#76580d; --radius:14px; }
+    @media (prefers-color-scheme:dark) { :root { --canvas:#10161c; --surface:#17212a; --ink:#edf3f6; --muted:#b1bec8; --line:#31404b; --accent:#72c5dc; --accent-soft:#17323c; --caution:#f1cb69; } }
+    * { box-sizing:border-box; } html,body { background:var(--canvas); } body { margin:0; color:var(--ink); font-family:"Noto Sans Thai","Sukhumvit Set","Helvetica Neue",Arial,sans-serif; font-size:17px; line-height:1.72; }
+    a { color:var(--accent); text-decoration-thickness:1px; text-underline-offset:3px; } a:hover { text-decoration-thickness:2px; }
+    .shell { width:min(100% - 32px,980px); margin:0 auto; } header { padding:30px 0 18px; border-bottom:1px solid var(--line); } .brand { color:var(--accent); font-size:.88rem; font-weight:750; letter-spacing:.02em; } .crumb { color:var(--muted); margin:8px 0 0; font-size:.92rem; }
+    main { padding:44px 0 72px; } article { max-width:780px; } h1,h2,h3 { line-height:1.22; letter-spacing:-.025em; } h1 { max-width:20ch; margin:0; font-size:clamp(2.1rem,7vw,4.2rem); } h2 { margin:52px 0 14px; font-size:clamp(1.35rem,3vw,1.95rem); } h3 { margin:30px 0 8px; font-size:1.15rem; } p { max-width:68ch; }
+    .lead { max-width:60ch; margin:22px 0 0; font-size:1.23rem; color:var(--muted); } .source-note { max-width:68ch; margin:28px 0 0; padding:14px 16px; border-left:3px solid var(--accent); background:var(--accent-soft); border-radius:0 var(--radius) var(--radius) 0; } .source-note strong,.number,th { color:var(--accent); }
+    .principle { padding:22px 0; border-top:1px solid var(--line); } .principle:last-child { border-bottom:1px solid var(--line); } .number { font-weight:800; font-size:.9rem; letter-spacing:.05em; } .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 28px; margin:22px 0; } .grid>div { padding:14px 0; border-top:1px solid var(--line); } .grid h3 { margin-top:0; }
+    table { width:100%; margin:22px 0; border-collapse:collapse; font-size:.95rem; } th,td { padding:12px 10px; vertical-align:top; text-align:left; border-bottom:1px solid var(--line); } th { font-weight:750; } code { padding:.1em .35em; background:var(--accent-soft); border-radius:5px; font-family:"SFMono-Regular",Consolas,monospace; } pre { overflow-x:auto; padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); line-height:1.55; font-size:.84rem; } pre code { padding:0; background:transparent; }
+    .checklist { padding-left:1.25rem; } .caution { color:var(--caution); font-weight:650; } footer { padding:28px 0 42px; color:var(--muted); border-top:1px solid var(--line); font-size:.9rem; }
+    @media (max-width:700px) { body { font-size:16px; } .grid { grid-template-columns:1fr; gap:0; } main { padding-top:32px; } table { display:block; overflow-x:auto; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand">CHUNIIO CLIPPING SUMMARIES</div>
+      <p class="crumb">Excel, SQL, and dashboard workflow</p>
+    </header>
+    <main>
+      <article>
+        <h1>Mini Data Science Bootcamp</h1>
+        <p class="lead">เริ่มจากคำถามที่ต้องตัดสินใจ แล้วดึงข้อมูลด้วย SQL จัดการใน Excel และสื่อสารด้วย report หรือ dashboard ที่ผู้ใช้ลงมือทำต่อได้</p>
+        <div class="source-note"><strong>Source basis:</strong> สรุปจาก DataRockie Mini Bootcamp 3 วัน: Excel, SQL database และ Excel dashboard. เป็น workflow เบื้องต้น ไม่ใช่หลักสูตร biostatistics หรือข้อสรุปเชิงคลินิก</div>
+
+        <h2>Workflow ที่ต้องจำ</h2>
+        <pre><code>Decision question
+  → authorized data source
+  → SQL query and result set
+  → Excel analysis
+  → report or dashboard
+  → action and follow-up</code></pre>
+        <p>อย่าเริ่มที่กราฟ เริ่มที่คำถามที่ผู้ใช้ต้องใช้ตัดสินใจก่อนเสมอ</p>
+
+        <h2>เริ่มด้วย data ที่จัดโครงสร้างแล้ว</h2>
+        <section class="principle"><div class="number">EXCEL</div><h3>หนึ่งแถวคือหนึ่ง record หนึ่งคอลัมน์คือตัวแปร</h3><p>แปลงช่วงข้อมูลเป็น Excel Table ก่อนวิเคราะห์ ใช้ PivotTable เพื่อสรุป และเก็บ raw extract แยกจาก sheet สำหรับวิเคราะห์หรือรายงาน</p></section>
+        <section class="principle"><div class="number">CSV</div><h3>CSV เก็บค่า ไม่เก็บงานนำเสนอ</h3><p>CSV เป็น raw text file จึงไม่เก็บรูปแบบและองค์ประกอบ interactive ของ workbook ควรเก็บเป็น raw input และทำงานต่อในไฟล์ Excel แยกต่างหาก</p></section>
+
+        <h2>ใช้ SQL เพื่อถามฐานข้อมูล</h2>
+        <div class="grid">
+          <div><h3>อ่านแผนที่ก่อน</h3><p>ใช้ ER diagram เพื่อรู้ว่ามี table ใด มี key ใด และข้อมูลเชื่อมกันอย่างไร</p></div>
+          <div><h3>query คือคำถาม</h3><p>เลือก field, เลือก source table, filter record แล้ว join เมื่อเข้าใจความสัมพันธ์ของตาราง</p></div>
+        </div>
+        <p class="caution">ก่อน join ให้ระบุ unit of analysis: หนึ่งแถวควรแทนคน, encounter, specimen, prescription หรือเดือนใดกันแน่</p>
+
+        <h2>Report ต่างจาก dashboard</h2>
+        <table><thead><tr><th>Report</th><th>Dashboard</th></tr></thead><tbody>
+          <tr><td>ตารางสรุปเพื่อดูรายละเอียดและเปรียบเทียบ</td><td>มุมมองโต้ตอบได้สำหรับติดตามตัวชี้วัดที่สำคัญ</td></tr>
+          <tr><td>เริ่มได้ด้วย PivotTable</td><td>เชื่อม PivotTable, PivotChart, slicer, timeline, KPI card และ GETPIVOTDATA</td></tr>
+          <tr><td>เหมาะเมื่อผู้ใช้ต้องอ่านหลายมิติ</td><td>เหมาะเมื่อผู้ใช้ต้อง filter และตัดสินใจจากสัญญาณหลัก</td></tr>
+        </tbody></table>
+
+        <h2>นำไปใช้กับ clinical data อย่างปลอดภัย</h2>
+        <ul class="checklist">
+          <li>นิยามคำถาม ตัวนับ ตัวหาร ช่วงเวลา และ unit of analysis ให้ชัดก่อน extract</li>
+          <li>ใช้เฉพาะสิทธิ์เข้าถึงที่ได้รับอนุญาต และดึงข้อมูลเท่าที่จำเป็น</li>
+          <li>ตรวจ type ของข้อมูล, date format, missingness, duplicate และยอดรวมก่อนทำ dashboard</li>
+          <li>ใช้ dashboard เพื่อ monitoring และการทำงานต่อ ไม่ใช้แทน causal inference, clinical judgement หรือ patient-level review</li>
+          <li>เมื่อ refresh ข้อมูล ให้เทียบจำนวน record, date range และ KPI สำคัญกับรอบก่อน</li>
+        </ul>
+
+        <h2>Source links</h2>
+        <ul>
+          <li><a href="https://www.youtube.com/watch?v=ThieU2IJ1u4">Day 1: Excel</a></li>
+          <li><a href="https://www.youtube.com/watch?v=Pe4LrgVxdP4">Day 2: SQL</a></li>
+          <li><a href="https://www.youtube.com/watch?v=444dYOm01EI">Day 3: Dashboard</a></li>
+        </ul>
+      </article>
+    </main>
+    <footer>Standalone HTML summary. The three original DataRockie video links are retained above.</footer>
+  </div>
+</body>
+</html>
